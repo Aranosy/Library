@@ -2,7 +2,7 @@
 
 body,
 html {
-    height: 100%;
+    min-height: 100%;
     margin: 0;
 }
 
@@ -28,7 +28,7 @@ html {
     font-family: 'DM Sans', sans-serif;
     display: flex;
     flex-direction: column;
-    min-height: 100%;
+    min-height: 100vh;
 }
 
 header {
@@ -94,6 +94,7 @@ main {
     grid-template-columns: repeat(auto-fit, 600px);
     gap: 20px;
     padding: 20px;
+    min-height: calc(100vh - 210px);
 }
 
 .book {
@@ -207,6 +208,22 @@ footer {
 
 p {
     box-sizing: border-box;
+}
+
+.create-book {
+    position: relative;
+}
+
+.input-window {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 800px;
+    min-height: 1000px;
+    background-color: #181612;
+    z-index: 3;
 }
 
 .github-logo {
