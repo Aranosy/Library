@@ -4,24 +4,33 @@ body,
 html {
     min-height: 100%;
     margin: 0;
+    background: black;
 }
 
 :root {
     --background: #f6f7fb;
     --button-background: #e7e9ed;
+    --logo-font-color: black;
     --theme-icon-color: #40425e;
     --border-color: #dbdde7;
     --book-background: #f4f0ed;
+    --book-font-color: black;
     --divider-color: #908d8c;
+    --input-border: #dadddc;
+    --input-window-color: black;
 }
 
 .dark-mode {
     --background: #1a1a21;
     --button-background: #181612;
+    --logo-font-color: white;
     --theme-icon-color: #bfbda1;
-    --border-color: #dbdde7;
-    --book-background: #f4f0ed;
-    --divider-color: #908d8c;
+    --border-color: #242218;
+    --book-background: #0b0f12;
+    --book-font-color: white;
+    --divider-color: #2f2f2f;
+    --input-border: #444444;
+    --input-window-color: white;
 }
 
 .container {
@@ -42,6 +51,7 @@ header {
 
 .logo {
     display: flex;
+    color: var(--logo-font-color);
     font-weight: 100;
     font-size: 3rem;
     font-family: "Segoe UI";
@@ -51,6 +61,10 @@ header {
 .logo svg {
     height: 65px;
     align-self: start;
+}
+
+.dark-mode svg {
+    filter: invert(100%);
 }
 
 .theme-switch {
@@ -100,12 +114,13 @@ main {
 .book {
     display: flex;
     gap: 20px;
+    color: var(--book-font-color);
     background-color: var(--book-background);
     min-width: 300px;
     height: 350px;
     padding: 20px;
     border-radius: 20px;
-    box-shadow: 0 3px 10px rgb(0, 0, 0, 0.4)
+    box-shadow: 0 3px 10px rgb(0, 0, 0, 0.4);
 }
 
 .book img {
@@ -131,7 +146,7 @@ main {
     width: 100%;
 }
 
-.book .divider {
+.divider {
     height: 1px;
     width: 100%;
     background-color:  var(--divider-color);
@@ -190,6 +205,7 @@ button:active {
 }
 
 footer {
+    color: var(--logo-font-color);
     background: var(--background);
     width: 100%;
     height: 50px;
@@ -210,21 +226,96 @@ p {
     box-sizing: border-box;
 }
 
-.create-book {
+.new-book {
     position: relative;
 }
 
 .input-window {
     display: flex;
+    flex-direction: column;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    min-width: 800px;
-    min-height: 1000px;
-    background-color: #181612;
-    z-index: 3;
+    min-width: 30vw;
+    min-height: 50vh;
+    background-color: var(--background);
+    z-index: 99;
+    border-radius: 20px;
+    color: rgba(255, 255, 255, 0.81);
+    padding: 30px;
+    gap: 20px;
+    z-index: 4;
+    /* animation: popout 0.3s linear; */
 }
+
+@keyframes popout {
+    from {
+    transform: translate(-50%, -50%) scale(0);
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-window .title {
+    font-size: 2.5rem;
+    align-self: center;
+    font-weight: bold;
+}
+
+label {
+    font-size: 1.5rem;
+    padding-bottom: 5px;
+}
+
+input {
+    color: var(--input-window-color);
+    border: 1px solid var(--input-border);
+    background-color: var(--background);
+    margin-bottom: 15px;
+    padding: 5px;
+    font-size: 20px;
+    height: 50px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    padding-inline: 10px;
+    border-radius: 10px;
+    box-shadow: rgba(255, 255, 255, 0.075) 0px 0px 0px 1px;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.input-window button {
+    height: 64px;
+    padding-inline: 48px;
+    border-radius: 8px;    
+    border: transparent;
+    line-height: 1.2;
+    font-weight: 500;
+    align-self: end;
+    font-size: 28px;
+    justify-content: center;
+    font-weight: lighter;
+    background: rgb(57, 133, 211);
+    color: white;
+}
+
+label i {
+    font-size: 1.2rem;
+}
+
+.input-window input:focus {
+    outline: 2px solid #277edd;
+}
+
 
 .github-logo {
     display: block;

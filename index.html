@@ -6,7 +6,7 @@
     <title>Library</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="dark-mode">
     <div class="container">
         <header>
             <div class="logo">
@@ -53,9 +53,27 @@
                     </svg>
                 </a>
         </footer>
-        <div class="create-book" style="display: none;">
-            <div class="input-window">
-
+        <div class="new-book">
+            <div class="input-window" style="display: none;">
+                    <div class="title">New Book</div>
+                    <div class="divider"></div>
+                    <div class="input">
+                        <label for="book-title">Title</label>
+                        <input type="text" name="book-title" id="book-title" title="Enter book title" minlength="1" required>
+                    </div>
+                    <div class="input">
+                        <label for="author">Author</label>
+                        <input type="text" name="author" id="author" title="Enter author name" minlength="1" required>
+                    </div>
+                    <div class="input">
+                        <label for="pages">Pages</label>
+                        <input type="number" name="pages" id="pages" title="Enter number of pages" minlength="1" required>
+                    </div>
+                    <div class="input">
+                        <label for="annotation">Annotation <i>- Optional</i></label>
+                        <input type="text" name="annotation" id="annotation" title="Enter short description of book" maxlength="320">
+                    </div>
+                    <button>Save</button>
             </div>
         </div>
     </div>
