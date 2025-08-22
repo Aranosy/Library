@@ -240,13 +240,11 @@ p {
     min-width: 30vw;
     min-height: 50vh;
     background-color: var(--background);
-    z-index: 99;
     border-radius: 20px;
     color: rgba(255, 255, 255, 0.81);
     padding: 30px;
     gap: 20px;
     z-index: 4;
-    /* animation: popout 0.3s linear; */
 }
 
 @keyframes popout {
@@ -258,6 +256,21 @@ p {
     }
     to {
         transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes popin {
+    from {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    80% {
+        transform: translate(-50%, -50%) scale(0.8);
+    }
+    40% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+    to {
+        transform: translate(-50%, -50%) scale(0);
   }
 }
 
