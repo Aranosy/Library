@@ -165,6 +165,11 @@ main {
     flex-direction: column;
 }
 
+.book .buttons {
+    display: flex;
+    gap: 10px;
+}
+
 .book button {
     font-size: 1rem;
     border: transparent;
@@ -238,13 +243,16 @@ p {
     left: 50%;
     transform: translate(-50%, -50%);
     min-width: 30vw;
-    min-height: 50vh;
+    min-height: 30vh;
+    max-height: 60vh;
     background-color: var(--background);
     border-radius: 20px;
     color: rgba(255, 255, 255, 0.81);
     padding: 30px;
     gap: 20px;
     z-index: 4;
+    overflow-y: scroll;
+    border: 1px solid var(--input-border);
 }
 
 @keyframes popout {
@@ -297,7 +305,7 @@ input {
     margin-bottom: 15px;
     padding: 5px;
     font-size: 20px;
-    height: 50px;
+    height: 3vh;
     padding-top: 4px;
     padding-bottom: 4px;
     padding-inline: 10px;

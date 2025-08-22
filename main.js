@@ -39,30 +39,106 @@ windowBackground.addEventListener("click", function windowRemove() {
 
 // Saving book info
 let books = [];
+let anyError = false;
 
 const saveButton = document.querySelector(".save");
 saveButton.addEventListener("click", () => {
+    anyError = false;
     const titleInput = document.querySelector("#book-title");
-    let bookId = (titleInput.value === undefined) ? showErrorVields() : titleInput.value;
+    let bookId = (titleInput.value === "") ? showErrorVields(titleInput) : titleInput.value;
     const authorInput = document.querySelector("#author");
-    const bookAuthor = (authorInput.value === undefined) ? showErrorVields() : authorInput.value;
+    const bookAuthor = (authorInput.value === "") ? showErrorVields(authorInput) : authorInput.value;
     const pagesInput = document.querySelector("#pages");
-    const bookPages = (pagesInput.value === undefined) ? showErrorVields() : pagesInput.value;
+    const bookPages = (pagesInput.value === "") ? showErrorVields(pagesInput) : pagesInput.value;
     const annotationInput = document.querySelector("#annotation");
+    const imageInput = document.querySelector("#image");
 
-    let book = { 
-        title: titleInput.value,
-        author: authorInput.value,
-        pages: pagesInput.value,
-        annotation: (annotationInput.value === undefined) ? showErrorVields() : undefined
-    };
+    if (!anyError)
+    {
+        // Remove error outline if any
+        titleInput.style = "border: 1px solid var(--input-border);";
+        authorInput.style = "border: 1px solid var(--input-border);";
+        pagesInput.style = "border: 1px solid var(--input-border);";
+        
+        let book = { 
+            title: titleInput.value,
+            author: authorInput.value,
+            pages: pagesInput.value,
+            annotation: annotationInput.value,
+            image: imageInput.value 
+        };
+        
+        addBook(book);
+        
+        inputWindow.style = "animation: popin 0.3s linear;"
+        inputWindow.addEventListener("animationend", function handler() {
+            inputWindow.style = "display: none;"
+            windowBackground.style = "";
+            inputWindow.removeEventListener("animationend", handler);
+        });
+        
+        // Remove any value for future input
+        titleInput.value = "";
+        authorInput.value = "";
+        pagesInput.value = "";
+        annotationInput.value = "";
+    }
     
-    books.push(book);
-    inputWindow.style = "animation: popin 0.3s linear;"
-    inputWindow.addEventListener("animationend", function handler() {
-        inputWindow.style = "display: none;"
-        windowBackground.style = "";
-        inputWindow.removeEventListener("animationend", handler);
-    });
-    console.log(book);
+    
 });
+
+let showErrorVields = (inputField) =>
+{
+    anyError = true;
+    inputField.style = "border: 1px solid #e1002d";
+}
+
+let addBook = (book) => {
+    const documentMain = document.querySelector("main");
+
+    const parent = document.createElement('div'); // Parent book element
+    parent.classList.add("book");
+    documentMain.appendChild(parent);
+
+    if (!(book.image === ""))
+    {
+        const image = document.createElement('img'); 
+        image.src = book.image;
+        parent.appendChild(image);
+    }
+    
+    const data = document.createElement('div');
+    data.classList.add("data");
+    parent.appendChild(data);
+    
+    const main = document.createElement('div');
+    main.classList.add("main");
+    data.appendChild(main);
+
+    const title = document.createElement('div');
+    title.classList.add("title");
+    title.textContent = book.title;
+    main.appendChild(title);
+    
+    const author = document.createElement('div');
+    author.classList.add("author");
+    author.innerHTML = 'by ' + '<i>' + book.author + '</i>';
+    main.appendChild(author);
+    
+    const pages = document.createElement('div');
+    pages.classList.add("pages");
+    pages.innerHTML = 'Pages: ' + '<strong>' + book.pages + '</strong>';
+    main.appendChild(pages);
+    
+    if (!(book.annotation === "")) {
+        const annotation = document.createElement('div');
+        annotation.classList.add("annotation");
+        annotation.innerHTML = '<strong>Annotation: </strong>' + book.annotation;
+        main.appendChild(annotation);
+    }
+
+    const footer = document.createElement('div');
+    footer.classList.add("footer");
+    footer.innerHTML = '<div class="divider"></div><div class="buttons"><button class="read">Not Read</button><button class="delete">Delete</button></div><div class="divider"></div><div class="progress">On progress</div>';
+    data.appendChild(footer);
+};
