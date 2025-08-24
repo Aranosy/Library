@@ -111,6 +111,24 @@ main {
     min-height: calc(100vh - 210px);
 }
 
+.blank {
+    position: absolute;
+    color: var(--logo-font-color);
+    z-index: 3;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    filter: invert(50%);
+    font-size: 2rem;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    user-select: none;
+}
+
+main:has(.book) .blank {
+    display: none;
+}
+
 .book {
     display: flex;
     gap: 20px;
@@ -201,6 +219,7 @@ button:active {
     bottom: 80px;
     right: 40px;
     background: #528ac0;
+    z-index: 4;
 }
 
 .add-book svg {
@@ -247,7 +266,7 @@ p {
     max-height: 60vh;
     background-color: var(--background);
     border-radius: 20px;
-    color: rgba(255, 255, 255, 0.81);
+    color: var(--logo-font-color);
     padding: 30px;
     gap: 20px;
     z-index: 4;
@@ -279,6 +298,17 @@ p {
     }
     to {
         transform: translate(-50%, -50%) scale(0);
+  }
+}
+
+@keyframes vanish {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1);
   }
 }
 

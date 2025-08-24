@@ -1,21 +1,23 @@
 const MAX_ANNOTATION = 320;
 
-// Book status switch
-const exampleReadButton = document.querySelector(".read");
-const exampleProgress = document.querySelector(".progress");
-exampleReadButton.addEventListener("click", () => {
-    if (exampleReadButton.textContent === "Not Read")
-    {
-        exampleReadButton.style.background = "#88a997";
-        exampleReadButton.textContent = "Read";
-        exampleProgress.textContent = "Completed";
-    }    
-    else
-    {
-            exampleReadButton.textContent = "Not Read";
-            exampleReadButton.style.background = "#fb566c";
-            exampleProgress.textContent = "On progress";
-    }
+// Theme switch 
+let darkmode = localStorage.getItem('dark-mode');
+const themeSwitch = document.querySelector('.theme-switch');
+
+const enableDarkmode = () => {
+    document.body.classList.add('dark-mode')
+    localStorage.setItem('dark-mode', 'active')
+};
+const disableDarkmode = () => {
+    document.body.classList.remove('dark-mode')
+    localStorage.setItem('dark-mode', null)
+};
+
+if(darkmode === "active") enableDarkmode();
+
+themeSwitch.addEventListener("click", () => {
+    darkmode = localStorage.getItem('dark-mode')
+    darkmode !== "active" ? enableDarkmode(): disableDarkmode()
 });
 
 // Adding book
@@ -168,6 +170,14 @@ let addBook = (book) => {
     const deleteButton = document.createElement('button');
     deleteButton.classList.add('delete');
     deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", () => {
+        parent.style = "animation: vanish 0.3s forwards; animation-property: opacity;";
+        parent.addEventListener("animationend", function handler() {
+            parent.remove();
+        });
+    });
+
     buttons.appendChild(deleteButton);
 
     
