@@ -1,20 +1,20 @@
 const MAX_ANNOTATION = 320;
 
 // Book status switch
-const readButton = document.querySelector(".read");
-const progress = document.querySelector(".progress");
-readButton.addEventListener("click", () => {
-    if (readButton.textContent === "Not Read")
+const exampleReadButton = document.querySelector(".read");
+const exampleProgress = document.querySelector(".progress");
+exampleReadButton.addEventListener("click", () => {
+    if (exampleReadButton.textContent === "Not Read")
     {
-        readButton.style.background = "#88a997";
-        readButton.textContent = "Read";
-        progress.textContent = "Completed";
+        exampleReadButton.style.background = "#88a997";
+        exampleReadButton.textContent = "Read";
+        exampleProgress.textContent = "Completed";
     }    
     else
     {
-            readButton.textContent = "Not Read";
-            readButton.style.background = "#fb566c";
-            progress.textContent = "On progress";
+            exampleReadButton.textContent = "Not Read";
+            exampleReadButton.style.background = "#fb566c";
+            exampleProgress.textContent = "On progress";
     }
 });
 
@@ -38,7 +38,7 @@ windowBackground.addEventListener("click", function windowRemove() {
 });
 
 // Saving book info
-let books = [];
+let readButtons = document.querySelectorAll('.read');
 let anyError = false;
 
 const saveButton = document.querySelector(".save");
@@ -94,6 +94,7 @@ let showErrorVields = (inputField) =>
 }
 
 let addBook = (book) => {
+
     const documentMain = document.querySelector("main");
 
     const parent = document.createElement('div'); // Parent book element
@@ -139,6 +140,45 @@ let addBook = (book) => {
 
     const footer = document.createElement('div');
     footer.classList.add("footer");
-    footer.innerHTML = '<div class="divider"></div><div class="buttons"><button class="read">Not Read</button><button class="delete">Delete</button></div><div class="divider"></div><div class="progress">On progress</div>';
+    footer.innerHTML = '<div class="divider"></div>';
+    const buttons = document.createElement('div');
+    buttons.classList.add('buttons');
+
+    const readButton = document.createElement('button');
+    readButton.classList.add('read');
+    readButton.textContent = "Not Read";
+    
+    readButton.addEventListener("click", () => {
+    if (readButton.textContent === "Not Read")
+    {
+        readButton.style.background = "#88a997";
+        readButton.textContent = "Read";
+        progress.textContent = "Completed";
+    }    
+    else
+    {
+        readButton.textContent = "Not Read";
+        readButton.style.background = "#fb566c";
+        progress.textContent = "On progress";
+    }
+    });
+
+    buttons.appendChild(readButton);
+    
+    const deleteButton = document.createElement('button');
+    deleteButton.classList.add('delete');
+    deleteButton.textContent = "Delete";
+    buttons.appendChild(deleteButton);
+
+    
+    const progress = document.createElement('div');
+    progress.textContent = "On progress";
+    progress.classList.add('progress');
+    footer.appendChild(buttons);
+    const divider = document.createElement('div');
+    divider.classList.add('divider');
+    footer.appendChild(divider);
+    footer.appendChild(progress);
+
     data.appendChild(footer);
 };
